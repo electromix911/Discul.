@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Disculpame Estefany 💔</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    font-family: 'Segoe UI', sans-serif;
+    color:white;
+    text-align:center;
+    overflow:hidden;
+}
+
+.contenedor{
+    max-width:400px;
+    padding:20px;
+    position:relative;
+    z-index:2;
+}
+
+img{
+    width:100%;
+    max-width:280px;
+    border-radius:20px;
+    box-shadow:0 0 25px rgba(255,255,255,0.4);
+    animation: latido 2.5s infinite;
+}
+
+h1{
+    margin-top:20px;
+    font-size:28px;
+}
+
+p{
+    margin-top:15px;
+    font-size:18px;
+    line-height:1.5;
+}
+
+button{
+    margin-top:20px;
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    background:#ffffff;
+    color:#16213e;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+#mensaje{
+    margin-top:20px;
+    font-size:18px;
+    display:none;
+}
+
+/* Animación latido */
+@keyframes latido{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.05);}
+    100%{transform:scale(1);}
+}
+
+/* Lágrimas */
+.lagrima{
+    position:absolute;
+    top:-20px;
+    width:8px;
+    height:15px;
+    background:rgba(173,216,230,0.8);
+    border-radius:50%;
+    animation: caer 4s linear infinite;
+}
+
+@keyframes caer{
+    0%{transform:translateY(0); opacity:1;}
+    100%{transform:translateY(100vh); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+    <img src="estefany.jpg" alt="Estefany hermosa">
+
+    <h1>Disculpame Estefany 💔</h1>
+
+    <p>
+        Si te lastimé o dije algo que no debía,  
+        quiero que sepas que me importa mucho nuestra amistad.  
+        No fue mi intención hacerte sentir mal 🥺
+    </p>
+
+    <button onclick="mostrarMensaje()">Disculpame 🙏</button>
+
+    <div id="mensaje">
+        De verdad lo siento… 💧  
+        Prometo ser mejor contigo ✨
+    </div>
+</div>
+
+<script>
+function mostrarMensaje(){
+    document.getElementById("mensaje").style.display = "block";
+}
+
+/* Crear lágrimas */
+function crearLagrima(){
+    const lagrima = document.createElement("div");
+    lagrima.classList.add("lagrima");
+    lagrima.style.left = Math.random()*100 + "vw";
+    lagrima.style.animationDuration = (Math.random()*3 + 2) + "s";
+    document.body.appendChild(lagrima);
+
+    setTimeout(()=>{
+        lagrima.remove();
+    },4000);
+}
+
+setInterval(crearLagrima,300);
+</script>
+
+</body>
+</html>
